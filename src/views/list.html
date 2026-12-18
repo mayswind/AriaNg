@@ -2,7 +2,7 @@
     <div id="task-table" class="task-table">
         <div class="task-table-title">
             <div class="row">
-                <div class="col-md-8 col-sm-7">
+                <div class="col-md-4 col-sm-4">
                     <div class="row">
                         <div class="col-sm-8">
                             <a ng-click="changeDisplayOrder('name:asc', true)">
@@ -16,7 +16,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-2 col-sm-3">
+                <div class="col-md-2 col-sm-2">
                     <div class="row">
                         <div class="col-sm-6">
                             <a ng-click="changeDisplayOrder('percent:desc', true)">
@@ -35,13 +35,23 @@
                         <span translate>Download Speed</span><i class="fa fa-display-order" ng-class="{'fa-sort-asc fa-order-asc': isSetDisplayOrder('dspeed:asc'), 'fa-sort-desc fa-order-desc': isSetDisplayOrder('dspeed:desc')}"></i>
                     </a>
                 </div>
+                <div class="col-md-2 col-sm-2" ng-if="showUploadSpeed">
+                    <a ng-click="changeDisplayOrder('uspeed:desc', true)">
+                        <span translate>Upload Speed</span><i class="fa fa-display-order" ng-class="{'fa-sort-asc fa-order-asc': isSetDisplayOrder('uspeed:asc'), 'fa-sort-desc fa-order-desc': isSetDisplayOrder('uspeed:desc')}"></i>
+                    </a>
+                </div>
+                <div class="col-md-2 col-sm-2" ng-if="showShareRatio">
+                    <a ng-click="changeDisplayOrder('ratio:desc', true)">
+                        <span translate>Share Ratio</span><i class="fa fa-display-order" ng-class="{'fa-sort-asc fa-order-asc': isSetDisplayOrder('ratio:asc'), 'fa-sort-desc fa-order-desc': isSetDisplayOrder('ratio:desc')}"></i>
+                    </a>
+                </div>
             </div>
         </div>
         <div class="task-table-body" ng-class="{'draggable': isSupportDragTask()}" dragula="'task-list'" dragula-model="taskContext.list">
             <div class="row pointer-cursor" ng-repeat="task in taskContext.list | filter: filterTask | taskOrderBy: getOrderType()"
                  data-gid="{{task.gid}}" data-selected="{{!!taskContext.selected[task.gid]}}" data-toggle="context" data-target="#task-table-contextmenu"
                  ng-click="taskContext.selected[task.gid] = !taskContext.selected[task.gid]">
-                <div class="col-md-8 col-sm-7 col-xs-12">
+                <div class="col-md-4 col-sm-4 col-xs-12">
                     <div class="checkbox checkbox-primary" ng-class="{'checkbox-hide': !taskContext.selected[task.gid]}">
                         <input id="{{'task_' + task.gid}}" type="checkbox" class="disable-clickable" ng-model="taskContext.selected[task.gid]"/>
                         <label for="{{'task_' + task.gid}}">
@@ -56,27 +66,39 @@
                         <a ng-if="isTaskRetryable(task)" ng-click="retryTask(task)" title="{{'Retry' | translate}}" translate>Retry</a>
                     </div>
                 </div>
-                <div class="col-md-2 col-sm-3 col-xs-12">
-                    <div class="progress">
-                        <div class="progress-bar" role="progressbar"
-                             ng-class="{'progress-bar-primary': task.status !== 'error', 'progress-bar-warning': task.status === 'error'}"
-                             aria-valuenow="{{task.completePercent}}" aria-valuemin="1"
-                             aria-valuemax="100" ng-style="{ width: task.completePercent + '%' }">
-                            <span ng-class="{'progress-lower': task.completePercent < 50}"
-                                ng-bind="(task.completePercent | percent: 2) + '%'"></span>
+                <div class="col-md-2 col-sm-2 col-xs-12">
+                    <div class="row">
+                        <div class="col-xs-6">
+                            <div class="progress">
+                                <div class="progress-bar" role="progressbar"
+                                     ng-class="{'progress-bar-primary': task.status !== 'error', 'progress-bar-warning': task.status === 'error'}"
+                                     aria-valuenow="{{task.completePercent}}" aria-valuemin="1"
+                                     aria-valuemax="100" ng-style="{ width: task.completePercent + '%' }">
+                                    <span ng-class="{'progress-lower': task.completePercent < 50}"
+                                        ng-bind="(task.completePercent | percent: 2) + '%'"></span>
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                    <div>
-                        <span class="task-last-time"
-                              ng-bind="task.status === 'waiting' ? '--:--:--' : (task.status === 'paused' ? '' : (task.status === 'active' ? ((0 <= task.remainTime && task.remainTime < 86400) ? (task.remainTime | dateDuration: 'second': 'HH:mm:ss') : ('More Than One Day' | translate)) : ''))"></span>
-                        <span class="task-download-speed visible-xs-inline pull-right"
-                              ng-bind="(task.status === 'active' && !task.verifyIntegrityPending && !task.verifiedLength ? (!task.seeder || task.downloadSpeed > 0 ? (task.downloadSpeed | readableVolume) + '/s' : '-') : (task | taskStatus: true | translate: {errorcode: task.errorCode, verifiedPercent: task.verifiedPercent}))"></span>
-                        <span class="task-seeders pull-right" ng-bind="task.status === 'active' ? ((task.numSeeders ? (task.numSeeders + '/') : '') + task.connections) : ''"></span>
+                        <div class="col-xs-6">
+                            <span class="task-last-time"
+                                  ng-bind="task.status === 'waiting' ? '--:--:--' : (task.status === 'paused' ? '' : (task.status === 'active' ? ((0 <= task.remainTime && task.remainTime < 86400) ? (task.remainTime | dateDuration: 'second': 'HH:mm:ss') : ('More Than One Day' | translate)) : ''))"></span>
+                            <span class="task-download-speed visible-xs-inline pull-right"
+                                  ng-bind="(task.status === 'active' && !task.verifyIntegrityPending && !task.verifiedLength ? (!task.seeder || task.downloadSpeed > 0 ? (task.downloadSpeed | readableVolume) + '/s' : '-') : (task | taskStatus: true | translate: {errorcode: task.errorCode, verifiedPercent: task.verifiedPercent}))"></span>
+                            <span class="task-seeders pull-right" ng-bind="task.status === 'active' ? ((task.numSeeders ? (task.numSeeders + '/') : '') + task.connections) : ''"></span>
+                        </div>
                     </div>
                 </div>
                 <div class="col-md-2 col-sm-2 hidden-xs">
-                    <span class="task-download-speed" title="{{task.status === 'active' ? (('Download Speed' | translate) + ': ' + (task.downloadSpeed | readableVolume) + '/s') + (task.bittorrent ? ', ' + ('Upload Speed' | translate) + ': ' + (task.uploadSpeed | readableVolume) + '/s' : '') : ''}}"
-                          ng-bind="(task.status === 'active' && !task.verifyIntegrityPending && !task.verifiedLength ? (!task.seeder || task.downloadSpeed > 0 ? (task.downloadSpeed | readableVolume) + '/s' : '-') : (task | taskStatus: true | translate: {errorcode: task.errorCode, verifiedPercent: task.verifiedPercent}))"></span>
+                    <span class="task-download-speed"
+                          ng-bind="task.status === 'active' ? (task.downloadSpeed | readableVolume) + '/s' : '-'"></span>
+                </div>
+                <div class="col-md-2 col-sm-2 hidden-xs" ng-if="showUploadSpeed">
+                    <span class="task-upload-speed"
+                          ng-bind="task.status === 'active' ? (task.uploadSpeed | readableVolume) + '/s' : '-'"></span>
+                </div>
+                <div class="col-md-2 col-sm-2 hidden-xs" ng-if="showShareRatio">
+                    <span class="task-share-ratio"
+                          ng-bind="task.shareRatio | number:2"></span>
                 </div>
                 <div class="task-right-arrow visible-md visible-lg">
                     <a ng-href="#!/task/detail/{{task.gid}}" title="{{'Click to view task detail' | translate}}">
@@ -159,6 +181,12 @@
                             <a class="pointer-cursor" ng-click="changeDisplayOrder('uspeed:desc')">
                                 <span translate>By Upload Speed</span>
                                 <i class="fa fa-fw" ng-class="{'fa-check': isSetDisplayOrder('uspeed')}"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="pointer-cursor" ng-click="changeDisplayOrder('ratio:desc')">
+                                <span translate>By Share Ratio</span>
+                                <i class="fa fa-fw" ng-class="{'fa-check': isSetDisplayOrder('ratio')}"></i>
                             </a>
                         </li>
                     </ul>

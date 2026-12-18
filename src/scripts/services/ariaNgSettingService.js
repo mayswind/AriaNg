@@ -420,6 +420,18 @@
             setDownloadTaskRefreshInterval: function (value) {
                 setOption('downloadTaskRefreshInterval', Math.max(parseInt(value), 0));
             },
+            getShowUploadSpeed: function () {
+                return getOption('showUploadSpeed');
+            },
+            setShowUploadSpeed: function (value) {
+                setOption('showUploadSpeed', value);
+            },
+            getShowShareRatio: function () {
+                return getOption('showShareRatio');
+            },
+            setShowShareRatio: function (value) {
+                setOption('showShareRatio', value);
+            },
             getKeyboardShortcuts: function () {
                 return getOption('keyboardShortcuts');
             },

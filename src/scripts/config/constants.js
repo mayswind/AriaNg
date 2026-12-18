@@ -42,6 +42,8 @@
         webSocketReconnectInterval: 5000,
         globalStatRefreshInterval: 1000,
         downloadTaskRefreshInterval: 1000,
+        showUploadSpeed: true,
+        showShareRatio: true,
         keyboardShortcuts: true,
         swipeGesture: true,
         dragAndDropTasks: true,

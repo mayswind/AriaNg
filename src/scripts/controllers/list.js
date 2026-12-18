@@ -74,6 +74,9 @@
             }, silent);
         };
 
+        $scope.showUploadSpeed = ariaNgSettingService.getShowUploadSpeed();
+        $scope.showShareRatio = ariaNgSettingService.getShowShareRatio();
+
         $scope.getOrderType = function () {
             return ariaNgSettingService.getDisplayOrder(location);
         };

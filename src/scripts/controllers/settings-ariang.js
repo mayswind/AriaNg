@@ -227,6 +227,14 @@
             ariaNgSettingService.setTaskListIndependentDisplayOrder(value);
         };
 
+        $scope.setShowUploadSpeed = function (value) {
+            ariaNgSettingService.setShowUploadSpeed(value);
+        };
+
+        $scope.setShowShareRatio = function (value) {
+            ariaNgSettingService.setShowShareRatio(value);
+        };
+
         $scope.setKeyboardShortcuts = function (value) {
             ariaNgSettingService.setKeyboardShortcuts(value);
         };
