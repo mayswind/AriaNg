@@ -34,8 +34,13 @@
                 value = parseInt(value);
             }
 
+            var getFractionSize = function (value) {
+                return autoFractionSize ? getAutoFractionSize(value) : actualFractionSize;
+            };
+
+            // compare the value as it will be shown, so 1048575 bytes is 1.00 MiB, not 1,024.00 KiB
             for (var i = 1; i < units.length; i++) {
-                if (value >= 1024) {
+                if (Number(value.toFixed(getFractionSize(value))) >= 1024) {
                     value = value / 1024;
                     unit = units[i];
                 } else {
@@ -43,9 +48,7 @@
                 }
             }
 
-            if (autoFractionSize) {
-                actualFractionSize = getAutoFractionSize(value);
-            }
+            actualFractionSize = getFractionSize(value);
 
             value = $filter('number')(value, actualFractionSize);
 
